@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090914">
+<title>PK AI</title>
+<style>
+:root{--bg:#080812;--panel:#111124;--panel2:#191932;--line:#292947;--text:#f4f2ff;--muted:#a4a2c2;--purple:#8b5cf6;--blue:#438cff;--cyan:#39d5ed;--green:#22c55e;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#292052 0,transparent 40%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#090914ef;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:13px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--blue),var(--cyan));display:grid;place-items:center;font-weight:900;box-shadow:0 0 22px #7956e966}
+.pill,.tag{font-size:11px;color:#c8b8ff;border:1px solid #55418c;padding:5px 9px;border-radius:20px}
+main{max-width:920px;margin:auto;padding:18px 14px 100px}.hero{padding:20px 2px 14px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(28px,8vw,40px);line-height:1.12;margin:9px 0}.gradient{background:linear-gradient(90deg,#c6a8ff,#6eb8ff,#62e7ed);-webkit-background-clip:text;color:transparent}.sub,.muted{color:var(--muted);line-height:1.6}.muted{font-size:13px}
+.card{background:linear-gradient(145deg,#15152b,#10101d);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 12px 30px #0003}.card h2{font-size:18px;margin:0 0 6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:16px 0}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:13px;padding:11px 4px;font-weight:700;font-size:12px}.tab.active{color:white;border-color:#7655d6;background:linear-gradient(135deg,#38245f,#172c54)}
+.field,.modal-card input,.modal-card select{min-width:0;width:100%;background:#090919;border:1px solid #353553;color:white;border-radius:12px;padding:12px;font:inherit;outline:none}.field:focus,.modal-card input:focus{border-color:var(--purple)}
+.primary{border:0;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--blue));color:white;font-weight:800;padding:12px 16px}.secondary{border:1px solid #4c4878;background:#191932;color:#ded8ff;border-radius:11px;padding:10px 13px;font-weight:700}
+.btn-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.btn-row .field{flex:1}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}.quick button{background:#191932;border:1px solid #303052;color:#e8e4ff;border-radius:13px;padding:13px;text-align:left;min-height:58px;font-weight:650}
+.chat-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}.message{border:1px solid #303052;background:#14142a;border-radius:14px;padding:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{background:#242044;border-color:#55418c}.message .who{font-size:11px;color:#a9a5d0;margin-bottom:5px}
+.status{display:inline-flex;align-items:center;gap:6px;color:#a8f4cf;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:#43dfa0}
+.modal-card{width:100%;background:linear-gradient(145deg,#17172e,#101020);border:1px solid #3c3a66;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.role{background:#191932;border:1px solid #39395c;color:#e9e5ff;border-radius:13px;padding:12px 5px;text-align:center;font-weight:750}.role small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+.log-item{background:#16162c;border:1px solid #2e2e4f;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.5;margin-top:8px}
+.notice{border-left:3px solid #e8b65c;padding:10px 12px;background:#2a2118;color:#e9d6b5;border-radius:8px;font-size:12px;line-height:1.5}
+.hidden{display:none!important}button{cursor:pointer}button:active{transform:scale(.985)}
+footer{position:fixed;bottom:0;left:0;right:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#090914ed;backdrop-filter:blur(15px);border-top:1px solid var(--line);text-align:center;color:#777594;font-size:11px}
+.toast{position:fixed;bottom:58px;left:50%;transform:translateX(-50%);background:#1c2541;border:1px solid #5979d6;color:#eef4ff;padding:9px 14px;border-radius:999px;font-size:12px;font-weight:700;z-index:40;max-width:90%;text-align:center}
+@media(min-width:650px){main{padding-top:26px}.quick{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">PK</div>PK AI</div>
+ <div class="row"><span class="pill" id="versionPill">V2.0 · MULTI AI</span><button class="secondary hidden" id="logoutBtn" onclick="logout()">ออกจากระบบ</button></div>
+</header>
+<main>
+<section id="loginView">
+ <div class="hero"><div class="eyebrow">MULTI-MODEL AI WORKSPACE</div><h1>ยินดีต้อนรับสู่<br><span class="gradient">PK AI</span></h1><p class="sub">ผู้ช่วย AI สำหรับถามตอบ คิดวิเคราะห์ คณิตศาสตร์ และเขียนโปรแกรม</p></div>
+ <div class="card">
+  <h2>เข้าสู่ระบบ</h2><p class="muted">ระบบจะอ่านบทบาทบัญชีจากเซิร์ฟเวอร์ ไม่สามารถเลือกสิทธิ์ผู้ดูแลเองได้</p>
+  <div class="modal-card">
+   <input id="loginEmail" type="email" autocomplete="username" placeholder="อีเมล">
+   <input id="loginPassword" type="password" autocomplete="current-password" placeholder="รหัสผ่าน">
+   <button class="primary" id="loginBtn" onclick="login()">เข้าสู่ระบบ</button>
+   <div class="muted" id="loginStatus">เชื่อมต่อระบบบัญชีผ่าน Backend ของ PK AI</div>
+  </div>
+  <div class="notice" style="margin-top:12px">หน้านี้ยังเป็นส่วนหน้าเว็บต้นแบบ ต้องติดตั้ง Backend สำหรับสมัครสมาชิก เข้าสู่ระบบ และกำหนดสิทธิ์ก่อนใช้งานจริง</div>
+ </div>
+</section>
+
+<section id="appView" class="hidden">
+ <div class="hero"><div class="eyebrow">YOUR AI WORKSPACE</div><h1>ถามได้ คิดได้<br><span class="gradient">สร้างสรรค์ได้ด้วย PK AI</span></h1><p class="sub" id="welcomeText">พร้อมช่วยเหลือคุณ</p></div>
+ <nav class="tabs">
+  <button class="tab active" data-tab="chat" onclick="activateTab('chat')">✦ AI Chat</button>
+  <button class="tab" data-tab="memory" onclick="activateTab('memory')">🧠 ความจำ</button>
+  <button class="tab hidden" data-tab="manage" id="manageTab" onclick="activateTab('manage')">⚙ จัดการระบบ</button>
+ </nav>
+ <section id="chat" class="view">
+  <div class="card">
+   <div class="row"><h2>PK AI Assistant</h2><span class="status"><i class="dot"></i><span id="modelStatus">รอเชื่อมต่อ AI Gateway</span></span></div>
+   <p class="muted">ระบบอัตโนมัติจะเลือกโมเดลที่เหมาะกับคำถามผ่าน Backend</p>
+   <div class="quick">
+    <button onclick="quickAsk('ช่วยอธิบายเรื่องนี้ให้เข้าใจง่าย')">✧ อธิบายความรู้</button>
+    <button onclick="quickAsk('ช่วยเขียนโค้ดตัวอย่างพร้อมอธิบาย')">⌘ เขียนโค้ด</button>
+    <button onclick="quickAsk('ช่วยแก้โจทย์คณิตศาสตร์แบบแสดงวิธีทำ')">∑ คณิตศาสตร์</button>
+    <button onclick="quickAsk('ช่วยวางแผนโปรเจกต์ทีละขั้นตอน')">◈ วางแผนโปรเจกต์</button>
+   </div>
+   <div class="tools" style="margin-top:15px">
+    <label class="muted" for="modeSelect">โหมดการทำงาน</label>
+    <select class="field" id="modeSelect" style="margin-top:5px">
+     <option value="auto">อัตโนมัติ — ให้ PK AI เลือกโมเดล</option>
+     <option value="general">ตอบคำถามทั่วไป</option>
+     <option value="reasoning">คิดวิเคราะห์</option>
+     <option value="coding">เขียนโปรแกรม</option>
+     <option value="math">คณิตศาสตร์</option>
+    </select>
+   </div>
+   <div class="chat-list" id="chatList"><div class="muted">เริ่มต้นด้วยการพิมพ์คำถามด้านล่าง</div></div>
+   <div class="btn-row">
+    <textarea class="field" id="chatInput" rows="2" placeholder="พิมพ์คำถามของคุณ..."></textarea>
+    <button class="primary" id="sendBtn" onclick="sendMessage()">ส่ง</button>
+   </div>
+   <div class="row" style="margin-top:8px"><span class="muted" id="chatHint">คำตอบจะถูกส่งไปยัง /api/chat</span><button class="secondary" onclick="clearChat()">ล้างแชต</button></div>
+  </div>
+ </section>
+ <section id="memory" class="view hidden">
+  <div class="card">
+   <div class="row"><h2>🧠 ความจำของฉัน</h2><span class="tag" id="memoryCount">0 รายการ</span></div>
+   <p class="muted">ความจำในต้นแบบนี้เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ยังไม่ซิงก์ข้ามอุปกรณ์</p>
+   <div class="btn-row"><input class="field" id="memoryInput" placeholder="สิ่งที่ต้องการให้ PK AI จำ"><button class="primary" onclick="addMemory()">บันทึก</button></div>
+   <div id="memoryList"></div>
+  </div>
+ </section>
+ <section id="manage" class="view hidden">
+  <div class="card">
+   <div class="row"><h2 id="manageTitle">จัดการระบบ</h2><span class="tag" id="roleBadge">USER</span></div>
+   <p class="muted" id="manageDesc">เครื่องมือจะแสดงตามสิทธิ์บัญชีที่เซิร์ฟเวอร์ยืนยัน</p>
+   <div id="adminTools" class="hidden">
+    <div class="log-item"><b>ADMIN</b><br>ดูแลบัญชีผู้ใช้และตรวจสอบการทำงานตามสิทธิ์ที่ได้รับ</div>
+    <button class="secondary" onclick="loadAdminInfo()">โหลดข้อมูลผู้ดูแล</button>
+   </div>
+   <div id="ownerTools" class="hidden">
+    <div class="log-item"><b>OWNER · ผู้สร้าง</b><br>ตั้งค่า Model Router, จัดการผู้ดูแล และควบคุมการเผยแพร่เวอร์ชัน</div>
+    <label class="muted">คำสั่งสำหรับระบบพัฒนา</label>
+    <textarea class="field" id="ownerPrompt" rows="3" placeholder="อธิบายการเปลี่ยนแปลงที่ต้องการเสนอ..."></textarea>
+    <button class="primary" onclick="submitOwnerTask()">ส่งคำสั่งให้ระบบพัฒนา</button>
+   </div>
+   <div class="notice" style="margin-top:12px">สิทธิ์ ADMIN/OWNER ต้องตรวจสอบซ้ำทุก API ที่ฝั่งเซิร์ฟเวอร์ การซ่อนส่วนนี้ในหน้าเว็บไม่ใช่ระบบรักษาความปลอดภัย</div>
+  </div>
+ </section>
+</section>
+</main>
+<div id="toast" class="toast hidden"></div>
+<footer>PK AI · Multi-Model Assistant · Mobile First</footer>
+<script>
+const API_BASE = ""; // ใช้ API ของเว็บเดียวกัน เช่น /api/chat
+const MEMORY_KEY = "pk_ai_memory_v2";
+let currentUser = null;
+let chatHistory = [];
+let memories = loadMemories();
+
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.remove("hidden");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.add("hidden"),2600)}
+function loadMemories(){try{return JSON.parse(localStorage.getItem(MEMORY_KEY)||"[]")}catch{return []}}
+function saveMemories(){localStorage.setItem(MEMORY_KEY,JSON.stringify(memories));renderMemories()}
+function addMemory(){const el=document.getElementById("memoryInput"),v=el.value.trim();if(!v)return toast("พิมพ์ข้อความก่อน");memories.unshift({id:Date.now(),text:v,created:new Date().toLocaleString("th-TH")});memories=memories.slice(0,80);el.value="";saveMemories();toast("บันทึกความจำในเครื่องแล้ว")}
+function removeMemory(id){memories=memories.filter(x=>x.id!==id);saveMemories()}
+function renderMemories(){document.getElementById("memoryCount").textContent=memories.length+" รายการ";document.getElementById("memoryList").innerHTML=memories.length?memories.map(m=>`<div class="log-item"><div class="row"><span>${escapeHtml(m.text)}</span><button class="secondary" onclick="removeMemory(${Number(m.id)})">ลบ</button></div><div class="muted">${escapeHtml(m.created||"")}</div></div>`).join(""):'<p class="muted">ยังไม่มีความจำ</p>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function activateTab(name){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===name));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==name));if(name==="memory")renderMemories()}
+function showApp(user){currentUser=user;document.getElementById("loginView").classList.add("hidden");document.getElementById("appView").classList.remove("hidden");document.getElementById("logoutBtn").classList.remove("hidden");document.getElementById("welcomeText").textContent="เข้าสู่ระบบในชื่อ "+(user.displayName||user.email||"ผู้ใช้")+" · "+user.role;document.getElementById("roleBadge").textContent=user.role;const canManage=["ADMIN","OWNER"].includes(user.role);document.getElementById("manageTab").classList.toggle("hidden",!canManage);document.getElementById("adminTools").classList.toggle("hidden",!canManage);document.getElementById("ownerTools").classList.toggle("hidden",user.role!=="OWNER");document.getElementById("manageTitle").textContent=user.role==="OWNER"?"ห้องผู้สร้าง": "ห้องผู้ดูแล";document.getElementById("manageDesc").textContent=user.role==="OWNER"?"ควบคุมโมเดลและเสนอการอัปเดตระบบ":"จัดการงานตามสิทธิ์ที่ได้รับ";document.getElementById("modelStatus").textContent="เชื่อมต่อผ่าน AI Gateway";activateTab("chat")}
+async function login(){const email=document.getElementById("loginEmail").value.trim(),password=document.getElementById("loginPassword").value;const status=document.getElementById("loginStatus"),btn=document.getElementById("loginBtn");if(!email||!password){status.textContent="กรอกอีเมลและรหัสผ่านก่อน";return}btn.disabled=true;status.textContent="กำลังตรวจสอบบัญชี...";try{const r=await fetch(API_BASE+"/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password})});if(!r.ok)throw new Error(r.status===404?"ยังไม่ได้ติดตั้ง Backend สำหรับ Login": "เข้าสู่ระบบไม่สำเร็จ");const data=await r.json();if(!data.user||!data.user.role)throw new Error("เซิร์ฟเวอร์ไม่ได้ส่งข้อมูลบัญชีที่ถูกต้อง");showApp(data.user);status.textContent=""}catch(e){status.textContent=e.message+" — หน้านี้ยังไม่สามารถล็อกอินจริงได้จนกว่าจะเชื่อม Backend";}finally{btn.disabled=false}}
+async function logout(){try{await fetch(API_BASE+"/api/auth/logout",{method:"POST"})}catch{}currentUser=null;chatHistory=[];document.getElementById("appView").classList.add("hidden");document.getElementById("loginView").classList.remove("hidden");document.getElementById("logoutBtn").classList.add("hidden");document.getElementById("chatList").innerHTML='<div class="muted">เริ่มต้นด้วยการพิมพ์คำถามด้านล่าง</div>';toast("ออกจากระบบแล้ว")}
+function addMessage(who,text,model=""){const box=document.getElementById("chatList");const empty=box.querySelector(".muted");if(empty)empty.remove();const div=document.createElement("div");div.className="message "+(who==="คุณ"?"user":"");const label=document.createElement("div");label.className="who";label.textContent=who+(model?" · "+model:"");const body=document.createElement("div");body.textContent=text;div.append(label,body);box.appendChild(div);div.scrollIntoView({block:"nearest",behavior:"smooth"})}
+async function quickAsk(text){document.getElementById("chatInput").value=text;await sendMessage()}
+async function sendMessage(){if(!currentUser)return toast("กรุณาเข้าสู่ระบบก่อน");const input=document.getElementById("chatInput"),text=input.value.trim();if(!text)return;input.value="";addMessage("คุณ",text);chatHistory.push({role:"user",content:text});const btn=document.getElementById("sendBtn");btn.disabled=true;document.getElementById("chatHint").textContent="PK AI กำลังคิด...";try{const r=await fetch(API_BASE+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,mode:document.getElementById("modeSelect").value,history:chatHistory.slice(-12),memories:memories.slice(0,12).map(x=>x.text)})});if(!r.ok)throw new Error(r.status===404?"ยังไม่ได้ติดตั้ง AI Backend (/api/chat)": "AI Gateway ตอบกลับผิดพลาด");const data=await r.json();if(!data.reply)throw new Error("ไม่ได้รับข้อความตอบกลับจากโมเดล");const model=data.model||"PK AI Router";addMessage("PK AI",data.reply,model);chatHistory.push({role:"assistant",content:data.reply});document.getElementById("chatHint").textContent="โมเดลที่ใช้: "+model+(data.usage?" · "+data.usage:"")}catch(e){addMessage("ระบบ",e.message+" — หน้านี้เป็น Frontend และต้องเชื่อม Backend ก่อนจึงจะเรียกโมเดลจริงได้");document.getElementById("chatHint").textContent="รอการตั้งค่า AI Gateway"}finally{btn.disabled=false}}
+function clearChat(){chatHistory=[];document.getElementById("chatList").innerHTML='<div class="muted">เริ่มต้นด้วยการพิมพ์คำถามด้านล่าง</div>';toast("ล้างประวัติแชตในหน้านี้แล้ว")}
+async function loadAdminInfo(){try{const r=await fetch(API_BASE+"/api/admin/overview");if(!r.ok)throw new Error("Backend ยังไม่พร้อมหรือไม่มีสิทธิ์");const d=await r.json();toast("โหลดข้อมูลผู้ดูแลแล้ว")}catch(e){toast(e.message)}}
+async function submitOwnerTask(){const prompt=document.getElementById("ownerPrompt").value.trim();if(!prompt)return toast("กรอกคำสั่งก่อน");try{const r=await fetch(API_BASE+"/api/owner/development-task",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});if(!r.ok)throw new Error("Backend ยังไม่พร้อมหรือไม่มีสิทธิ์ OWNER");toast("ส่งคำสั่งแล้ว รอผลจากระบบ")}catch(e){toast(e.message+" — ต้องติดตั้ง Backend ก่อน")}}
+document.getElementById("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
+renderMemories();
+</script>
+</body>
+</html>
